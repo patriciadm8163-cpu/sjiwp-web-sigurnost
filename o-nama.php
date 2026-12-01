@@ -10,7 +10,8 @@ if ($sat < 12) {
 } else {
     $pozdrav = "Dobra večer";
 }
-<h1><?= $pozdrav ?>! Dobrodošli na našu stranicu.</h1>
+?>
+<h1><?php echo"$pozdrav" ?>! Dobrodošli na našu stranicu.</h1>
 
 <html lang="hr">
 <head>
