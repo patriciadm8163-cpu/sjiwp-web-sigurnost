@@ -75,12 +75,19 @@ echo "Broj usluga manjih od 500 €: " . $manjeOd500;
 
 
 echo "<br>";
-$ocijene=[4,5,3,5,3];
+$ocijene=[4,5,3,5,2];
 $prosjek=array_sum($ocijene)/count($ocijene);
-echo $prosjek;
+echo number_format($prosjek,2,",",".");
 echo "<br>";
 rsort($ocijene);
 echo implode(", ", $ocijene);
-$tekst="HTML,CSS,PHP,SQL";
-echo explode(",",$tekst);
+$tekst = "HTML,CSS,PHP,SQL";
+$rastavljeno = explode(",", $tekst);
+
+echo "<ul>";
+foreach ($rastavljeno as $rastavljeno) {
+    echo "<li>" . $rastavljeno . "</li>";
+}
+echo "</ul>";
+
 ?>

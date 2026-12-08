@@ -21,20 +21,29 @@
 
     const PDV=0.25;
 
-    $usluga="Procjena rizika";
-    $cijena4=450;
-    $porez=450*PDV;
-    $ukupno1=$porez+$cijena4;
 
-    $usluga2="Sigurnosna analiza";
-    $cijena5=1280;
-    $porez2=1280*PDV;
-    $ukupno2=$porez2+$cijena5;
-
-    $usluga3="Edukacija zaposlenika";
-    $cijena6=300;
-    $porez3=300*PDV;
-    $ukupno3=$porez3+$cijena6;
+    $usluge = [
+        [
+            "naziv"  => "Procjena rizika",
+            "opis"   => "Analiza postojećih ranjivosti i sigurnosnih prijetnji u sustavu.",
+            "cijena" => 450,
+        ],
+        [
+            "naziv"  => "Sigurnosna analiza",
+            "opis"   => "Detaljan pregled mrežne, aplikacijske i serverske sigurnosti.",
+            "cijena" => 1280,
+        ],
+        [
+            "naziv"  => "Edukacija zaposlenika",
+            "opis"   => "Praktična radionica o prepoznavanju phishinga i sigurnom radu.",
+            "cijena" => 300,
+        ],
+        [
+            "naziv"  => "Mjesečno održavanje",
+            "opis"   => "Redovan nadzor, ažuriranja i tehnička podrška radnih stanica.",
+            "cijena" => 240,
+        ],
+    ];
 
 
 ?>
@@ -133,43 +142,39 @@
             </table>
             </div>
         <p class="small">* Cijene su informativne i mogu se prilagoditi potrebama klijenta.</p>
-    </div>
+    </div> 
             <table>
-                <thead>
-                <tr>
-                        <th>Usluga</th>
-                        <th>Bez PDV-a</th>
-                        <th>PDV</th>
-                        <th>Ukupno</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><?php echo $usluga; ?></td>
-                        <td><?php echo number_format($cijena4,2,",","."); ?>€ <?php if ($cijena4 < 500): ?>
-                        <span class="oznaka-povoljno">Povoljno</span>
-                        <?php endif; ?></td>
-                        <td><?php echo number_format($porez,2,",","."); ?>€</td>
-                        <td><?php echo number_format($ukupno1,2,",","."); ?>€</td>
-                    </tr>
-                    <tr>
-                        <td><?php echo $usluga2; ?></td>
-                        <td><?php echo number_format($cijena2,2,",","."); ?>€ <?php if ($cijena2 < 500): ?>
-                        <span class="oznaka-povoljno">Povoljno</span>
-                        <?php endif; ?></td>
-                        <td><?php echo number_format($porez2,2,",","."); ?>€</td>
-                        <td><?php echo number_format($ukupno2,2,",","."); ?>€</td>
-                    </tr>
-                    <tr>
-                        <td><?php echo $usluga3; ?></td>
-                        <td><?php echo number_format($cijena6,2,",","."); ?>€ <?php if ($cijena6 < 500): ?>
-                        <span class="oznaka-povoljno">Povoljno</span>
-                        <?php endif; ?></td>
-                        <td><?php echo number_format($porez3,2,",","."); ?>€</td>
-                        <td><?php echo number_format($ukupno3,2,",","."); ?>€</td>
-                    </tr>
-                </tbody>
-            </table>
+    <thead>
+        <tr>
+            <th>Naziv</th>
+            <th>Opis</th>
+            <th >Cijena bez PDV-a</th>
+            <th >PDV</th>
+            <th >Ukupno</th>
+        </tr>
+    </thead>
+    <tbody>
+    <?php
+    $zbrojUkupno = 0;
+
+    foreach ($usluge as $usluga):
+        $osnovica= $usluga["cijena"];
+        $iznosPdv= $osnovica*PDV;
+        $ukupno= $osnovica+$iznosPdv;
+        $zbrojUkupno+= $ukupno;
+    ?>
+        <tr>
+            <td><?= $usluga["naziv"] ?></td>
+            <td><?= $usluga["opis"] ?></td>
+            <td class=><?= number_format($osnovica, 2, ',', '.') ?></td>
+            <td class=><?= number_format($iznosPdv, 2, ',', '.') ?></td>
+            <td class=><?= number_format($ukupno, 2, ',', '.') ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>
+<p><strong>Zbroj ukupnih cijena:</strong> <?= number_format($zbrojUkupno, 2, ',', '.') ?></p>
+<p><strong>Broj usluga:</strong> <?= count($usluge) ?></p>
             </div>
         <p class="small">Cijene ažurirane: <?php echo date("j.n.Y.");?></p>
     </div>
@@ -182,9 +187,9 @@
     </thead>
     <tbody>
     <?php
-    $cijenaPoRacunalu=12.0; // € mjesečno po računalu
-    $pragPopusta=20;       // od 20 i više računala
-    $popustPosto=10;       // 10 % popusta na cijeli iznos
+    $cijenaPoRacunalu=12.0; 
+    $pragPopusta=20;      
+    $popustPosto=10;       
     for ($broj=5; $broj<=50; $broj+=5) {
         $iznos=$broj * $cijenaPoRacunalu;
         $imaPopust = ($broj>=$pragPopusta);
@@ -193,7 +198,7 @@
             $iznos = $iznos * (1 - $popustPosto / 100);
         }
 
-        // Hrvatski zapis: dvije decimale, zarez kao decimalni separator, točka za tisućice
+       
         $formatiraniIznos = number_format($iznos, 2, ',', '.');
         $klasa = $imaPopust ? ' class="popust"' : '';
 
