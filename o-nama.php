@@ -2,6 +2,7 @@
  <!DOCTYPE html>
 <!-- TSD-4RT | PDM | 22.09.2026. -->
 <?php
+$trenutnaStranica = "o-nama.php";
 $sat = (int) date("G");
 if ($sat < 12) {
     $pozdrav = "Dobro jutro";

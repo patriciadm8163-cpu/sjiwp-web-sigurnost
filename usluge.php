@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/stil.css"></head>
 <body>
 <?php
+$trenutnaStranica = "usluge.php";
     include "header.php";
 
     $paket1 = "Osnovni";

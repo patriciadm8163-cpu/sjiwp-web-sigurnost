@@ -1,4 +1,5 @@
 <?php
+// TSD-4RT | PSM | 15.12.2026.
 $dani=["ponedeljak","utorak","srijeda","četvrtak","petak","subota","nedelja"];
 
 echo $dani[0];

@@ -11,8 +11,9 @@
 </head>
 <body>
     <?php
+    $trenutnaStranica = "index.php";
     include "header.php";
-    $recenzije = [
+    $misliKlijenata = [
     [
         'klijent' => 'Marko K.',
         'ocjena'  => 5,
@@ -79,20 +80,32 @@
         </div>
         <br>
         <div>
-    <?php foreach ($recenzije as $recenzija): ?>
+      <?php  
+      $zbrojOcjena = 0;
+      $brojMisli = count($misliKlijenata);
+
+foreach ($misliKlijenata as $misao):
+    $ocjena = (int) $misao["ocjena"];
+    $zbrojOcjena += $ocjena;
+?>
+    <article>
         <div>
-            <div aria-label="Ocjena <?= $recenzija['ocjena'] ?> od 5">
-                <?php
-                $ocjena = $recenzija['ocjena'];
-                for ($i = 1; $i <= 5; $i++) {
-                    echo ($i <= $ocjena) ? '★' : '☆';
-                }
-                ?>
-            </div>
-            <p><?= htmlspecialchars($recenzija['tekst']) ?></p>
-            <div>— <?= htmlspecialchars($recenzija['klijent']) ?></div>
+            <?php
+            for ($i = 1; $i <= 5; $i++) {
+                echo ($i <= $ocjena) ? "★" : "☆";
+            }
+            ?>
         </div>
-    <?php endforeach; ?>
+        <p><?= htmlspecialchars($misao["tekst"]) ?></p>
+        <small>— <?= htmlspecialchars($misao["klijent"]) ?></small>
+    </article>
+<?php endforeach; ?>
+
+<?php
+$prosjek = $brojMisli > 0 ? ($zbrojOcjena / $brojMisli) : 0;
+$formatiraniProsjek = number_format($prosjek, 1, ",", ".");
+?>
+<p>Prosječna ocjena: <?= $formatiraniProsjek ?></p>
 </div>
     </section>
 

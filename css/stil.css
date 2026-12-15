@@ -23,7 +23,6 @@ header{
     position:sticky;
     top:0;
     z-index:10;
-    box-shadow:0 4px 20px #0002
 }
 .nav{
     min-height:76px;
@@ -54,11 +53,11 @@ header{
 }
 .nav nav a{
     font-size:14px;
-    color:#b8c5d5;
+    color:#727272;
     transition:.2s
 }
 .nav nav a:hover,.nav nav a.active{
-    color:#fff
+    color:#7c7979
 }
 .hero{
     background:linear-gradient(120deg,#071525,#0d2540)
