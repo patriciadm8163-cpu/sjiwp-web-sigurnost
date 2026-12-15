@@ -24,5 +24,21 @@ echo "<br>";
 echo $r=a(5);
 var_dump($r);
 echo "<br>";
-echo b(b(3))
+echo b(b(3));
+echo "<br>";
+
+function ukupnoSPdv($cijena, $stopa=0.25){
+    return $cijena+($cijena*$stopa);
+}
+echo ukupnoSPdv(100);
+echo "<br>";
+echo ukupnoSPdv(100, 0.13);
+echo "<br>";
+
+function trajanje($minute){
+    return intdiv($minute, 60) . 'h' . $minute%60 . 'min';
+}
+echo trajanje(135);
+echo "<br>";
+echo trajanje(45);
 ?>
