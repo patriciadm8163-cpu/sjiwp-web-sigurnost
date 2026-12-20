@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/stil.css"></head>
 <body>
 <?php
+require_once "dijelovi/funkcije.php";
 $trenutnaStranica = "usluge.php";
     include "header.php";
 
@@ -167,14 +168,14 @@ $trenutnaStranica = "usluge.php";
         <tr>
             <td><?= $usluga["naziv"] ?></td>
             <td><?= $usluga["opis"] ?></td>
-            <td class=><?= number_format($osnovica, 2, ',', '.') ?></td>
-            <td class=><?= number_format($iznosPdv, 2, ',', '.') ?></td>
-            <td class=><?= number_format($ukupno, 2, ',', '.') ?></td>
+           <td><?= formatirajCijenu($osnovica) ?></td>
+            <td><?= formatirajCijenu($iznosPdv) ?></td>
+            <td><?= formatirajCijenu($ukupno) ?></td>
         </tr>
     <?php endforeach; ?>
     </tbody>
 </table>
-<p><strong>Zbroj ukupnih cijena:</strong> <?= number_format($zbrojUkupno, 2, ',', '.') ?></p>
+<p><strong>Zbroj ukupnih cijena:</strong> <?= formatirajCijenu($zbrojUkupno) ?></p>
 <p><strong>Broj usluga:</strong> <?= count($usluge) ?></p>
             </div>
         <p class="small">Cijene ažurirane: <?php echo date("j.n.Y.");?></p>

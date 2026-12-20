@@ -11,6 +11,7 @@
 </head>
 <body>
     <?php
+    require_once "dijelovi/funkcije.php";
     $trenutnaStranica = "index.php";
     include "header.php";
     $misliKlijenata = [
@@ -81,6 +82,7 @@
         <br>
         <div>
       <?php  
+      
       $zbrojOcjena = 0;
       $brojMisli = count($misliKlijenata);
 
@@ -90,11 +92,10 @@ foreach ($misliKlijenata as $misao):
 ?>
     <article>
         <div>
-            <?php
-            for ($i = 1; $i <= 5; $i++) {
-                echo ($i <= $ocjena) ? "★" : "☆";
-            }
-            ?>
+        
+            <div><?= zvjezdice($misao["ocjena"]) ?></div>
+            
+            
         </div>
         <p><?= htmlspecialchars($misao["tekst"]) ?></p>
         <small>— <?= htmlspecialchars($misao["klijent"]) ?></small>

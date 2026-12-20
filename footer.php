@@ -1,22 +1,12 @@
  <!--TSD-4RT | PDM | 13.10-->
  <?php
+ require_once "dijelovi/funkcije.php";
  $godinaOsnutka=2019;
  date("Y");
  $X=date("Y")-$godinaOsnutka;
  $dan=(int) date("N");
  $sat=(int) date("G");
- $dan = 6;
-  $sat = 9;
- if ($dan >= 1 && $dan <= 5 && $sat >= 8 && $sat < 16) {
-    $poruka = "Otvoreno — radimo do 16:00";
-    $klasa = "status-otvoreno";
-} elseif ($dan === 6 && $sat >= 9 && $sat < 13) {
-    $poruka = "Otvoreno — radimo do 13:00";
-    $klasa = "status-otvoreno";
-} else {
-    $poruka = "Zatvoreno";
-    $klasa = "status-zatvoreno";
-}
+ 
  ?>
 <footer>
     <link rel="stylesheet" href="css/stil.css"></head>
@@ -43,7 +33,14 @@
             </tr>
         </tbody>
     </table>
-    <p class="<?= $klasa ?>"><?= $poruka ?></p>
+    <p><?php 
+        if (jeOtvoreno($dan, $sat)) {
+        echo "Otvoreno";
+        } else {
+        echo "Zatvoreno";
+    }
+    ?>
+    </p>
     <br>
     <div class="container footer-grid">
         <div>

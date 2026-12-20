@@ -1,4 +1,7 @@
+// TSD-4RT | PDM | 20.12
 <?php
+
+require_once "dijelovi/funkcije.php";
     function kvadrat($broj){
         return $broj*$broj;
     }
@@ -36,9 +39,36 @@ echo ukupnoSPdv(100, 0.13);
 echo "<br>";
 
 function trajanje($minute){
-    return intdiv($minute, 60) . 'h' . $minute%60 . 'min';
+    $sati=intdiv($minute, 60);
+    $preostaleMin= $minute%60;
+    if($sati==0){
+        return $preostaleMin . ' min';
+    }
+    return $sati . ' h ' . $preostaleMin .' min';
 }
 echo trajanje(135);
 echo "<br>";
 echo trajanje(45);
+
+$brojac=5;
+function povecaj($brojac){
+    $brojac++;
+    return $brojac;
+}
+echo "<br>";
+echo povecaj($brojac);
+echo "<br>";
+echo $brojac;
+echo "<br>";
+
+
+echo formatirajCijenu(1600);
+echo "<br>";
+echo formatirajCijenu(cijenaSPdv(450));
+echo "<br>";
+echo zvjezdice(3);
+echo "<br>";
+var_dump(jeOtvoreno(6, 13));
+echo "<br>";
+var_dump(jeOtvoreno(5, 15));
 ?>

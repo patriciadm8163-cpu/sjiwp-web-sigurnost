@@ -4,15 +4,9 @@
 <?php
 $trenutnaStranica = "o-nama.php";
 $sat = (int) date("G");
-if ($sat < 12) {
-    $pozdrav = "Dobro jutro";
-} elseif ($sat < 18) {
-    $pozdrav = "Dobar dan";
-} else {
-    $pozdrav = "Dobra večer";
-}
+require_once "dijelovi/funkcije.php"
 ?>
-<h1><?php echo"$pozdrav" ?>! Dobrodošli na našu stranicu.</h1>
+<h1><?php echo pozdravPremaSatu($sat) ?>! Dobrodošli na našu stranicu.</h1>
 
 <html lang="hr">
 <head>
