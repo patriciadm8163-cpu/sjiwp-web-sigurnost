@@ -189,15 +189,15 @@ $trenutnaStranica = "usluge.php";
     </thead>
     <tbody>
     <?php
-    $cijenaPoRacunalu=12.0; 
-    $pragPopusta=20;      
-    $popustPosto=10;       
+    const CIJENA_PO_RACUNALU = 12;
+    const PRAG_POPUSTA = 20;
+    const POPUST = 0.10;      
     for ($broj=5; $broj<=50; $broj+=5) {
-        $iznos=$broj * $cijenaPoRacunalu;
-        $imaPopust = ($broj>=$pragPopusta);
+        $iznos=$broj * CIJENA_PO_RACUNALU;
+        $imaPopust = ($broj>=PRAG_POPUSTA);
 
         if ($imaPopust) {
-            $iznos = $iznos * (1 - $popustPosto / 100);
+            $iznos = $iznos * (1 - POPUST / 100);
         }
 
        
@@ -210,6 +210,8 @@ $trenutnaStranica = "usluge.php";
         echo "</tr>\n";
     }
     ?>
+    </tbody>
+</table>
 </section>
 </main>
 <?php
