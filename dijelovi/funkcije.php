@@ -4,7 +4,7 @@ function cijenaSPdv($cijena){
     return $cijena*(1+PDV);
 }
 function formatirajCijenu($iznos){
-    return number_format($iznos,2,",",".") . '€';
+    return number_format($iznos,2,",",".") . ' €';
 }
 function zvjezdice(int $ocjena, int $najvise = 5): string
 {
