@@ -33,14 +33,11 @@
             </tr>
         </tbody>
     </table>
-    <p><?php 
-        if (jeOtvoreno($dan, $sat)) {
-        echo "Otvoreno";
-        } else {
-        echo "Zatvoreno";
-    }
-    ?>
-    </p>
+    <?php if (jeOtvoreno($dan, $sat)): ?>
+    <p class="otvoreno">Otvoreno — radimo do <?php echo ($dan === 6) ? "13:00" : "16:00"; ?></p>
+    <?php else: ?>
+    <p class="zatvoreno">Zatvoreno</p>
+    <?php endif; ?>
     <br>
     <div class="container footer-grid">
         <div>
