@@ -1,6 +1,6 @@
-// TSD-4RT | PDM | 20.12
-<?php
 
+<?php
+// TSD-4RT | PDM | 20.12
 require_once "dijelovi/funkcije.php";
     function kvadrat($broj){
         return $broj*$broj;
@@ -9,9 +9,7 @@ echo kvadrat(7);
 echo "<br>";
 echo kvadrat(kvadrat(2));
 echo "<br>";
-function formatirajCijenu($iznos){
-    return number_format($iznos,2,",",".") . '€';
-}
+
 echo formatirajCijenu(1234.5);
 echo "<br>";
 function a($x){
