@@ -4,7 +4,7 @@ $dani=["ponedeljak","utorak","srijeda","četvrtak","petak","subota","nedelja"];
 
 echo $dani[0];
 echo "<br>";
-echo $dani[6];
+echo $dani[count($dani) - 1];
 echo "<br>";
 echo count($dani)-1;
 echo "<br>";
@@ -86,8 +86,8 @@ $tekst = "HTML,CSS,PHP,SQL";
 $rastavljeno = explode(",", $tekst);
 
 echo "<ul>";
-foreach ($rastavljeno as $rastavljeno) {
-    echo "<li>" . $rastavljeno . "</li>";
+foreach ($rastavljeno as $jezik) {
+    echo "<li>" . $jezik . "</li>";
 }
 echo "</ul>";
 
