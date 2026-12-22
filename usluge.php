@@ -21,7 +21,7 @@ $trenutnaStranica = "usluge.php";
     $paket3 = "Premium";
     $cijena3 = 299;
 
-    const PDV=0.25;
+    
 
 
     $usluge = [
@@ -160,9 +160,9 @@ $trenutnaStranica = "usluge.php";
     $zbrojUkupno = 0;
 
     foreach ($usluge as $usluga):
-        $osnovica= $usluga["cijena"];
-        $iznosPdv= $osnovica*PDV;
-        $ukupno= $osnovica+$iznosPdv;
+        $osnovica = $usluga["cijena"];
+        $ukupno = cijenaSPdv($osnovica);
+        $iznosPdv = $ukupno - $osnovica;
         $zbrojUkupno+= $ukupno;
     ?>
         <tr>
