@@ -1,12 +1,12 @@
- <!--TSD-4RT | PDM | 13.10-->
- <!DOCTYPE html>
-<!-- TSD-4RT | PDM | 22.09.2026. -->
-<?php
+ <?php
 $trenutnaStranica = "o-nama.php";
 $sat = (int) date("G");
 require_once "dijelovi/funkcije.php"
 ?>
-<h1><?php echo pozdravPremaSatu($sat) ?>! Dobrodošli na našu stranicu.</h1>
+<!--TSD-4RT | PDM | 13.10-->
+ <!DOCTYPE html>
+<!-- TSD-4RT | PDM | 22.09.2026. -->
+
 
 <html lang="hr">
 <head>
@@ -19,6 +19,7 @@ require_once "dijelovi/funkcije.php"
     include "header.php";
     ?>
 <main>
+<h1><?php echo pozdravPremaSatu($sat) ?>! Dobrodošli na našu stranicu.</h1>
 <section class="page-head">
     <div class="container">
         <p class="eyebrow">O NAMA</p>
