@@ -12,17 +12,6 @@ require_once "dijelovi/funkcije.php";
 $trenutnaStranica = "usluge.php";
     include "header.php";
 
-    $paket1 = "Osnovni";
-    $cijena1 = 99;
-
-    $paket2 = "Standardni";
-    $cijena2 = 199;
-
-    $paket3 = "Premium";
-    $cijena3 = 299;
-
-    
-
 
     $usluge = [
         [
@@ -98,50 +87,7 @@ $trenutnaStranica = "usluge.php";
             <p class="eyebrow">PAKETI I CIJENE</p>
             <h2>Odaberite paket prema svojim potrebama</h2>
         </div>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Paket</th>
-                        <th>Što uključuje</th>
-                        <th>Cijena</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Start</strong></td>
-                        <td>Osnovna procjena rizika i izvještaj</td>
-                        <td>250 € </td>
-                    </tr>
-                    <tr>
-                        <td><strong>Business</strong></td>
-                        <td>Procjena rizika + sigurnosna analiza + edukacija</td>
-                        <td>600 €</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <strong>Premium</strong>
-                        </td>
-                        <td>Kompletna analiza + testiranje + savjetovanje</td>
-                        <td>1.200 €</td>
-                    </tr>
-                    <tr>
-                       <td><strong><?php echo $paket1; ?></strong></td>
-                         <td>Osnovna provjera sigurnosti računala, antivirusne zaštite i zaštite podataka.</td>
-                       <td><?php echo $cijena1; ?> €</td>
-                  </tr>
-                    <tr>
-                      <td><strong><?php echo $paket2; ?></strong></td>
-                     <td>Detaljna analiza sigurnosti sustava i mreže te preporuke za zaštitu od kibernetičkih napada</td>
-                     <td><?php echo $cijena2; ?> €</td>
-                </tr>
-                     <tr>
-                      <td><strong><?php echo $paket3; ?></strong></td>
-                       <td>Procjena sigurnosnih rizika, edukacija zaposlenika i prioritetna tehnička podrška.</td>
-                     <td><?php echo $cijena3; ?> €</td>
-                 </tr>
-                </tbody>
-            </table>
+        
             </div>
         <p class="small">* Cijene su informativne i mogu se prilagoditi potrebama klijenta.</p>
     </div> 
